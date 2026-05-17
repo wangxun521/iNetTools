@@ -1,0 +1,41 @@
+name: iNetTools
+options:
+  bundleIdPrefix: com.brylee.inettools
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.9"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: ""
+    CODE_SIGNING_REQUIRED: "NO"
+    CODE_SIGNING_ALLOWED: "NO"
+
+targets:
+  iNetTools:
+    type: application
+    platform: iOS
+    sources:
+      - path: iNetTools
+    info:
+      path: iNetTools/Info.plist
+      properties:
+        CFBundleDisplayName: iNetTools
+        UILaunchScreen: {}
+        UIRequiredDeviceCapabilities: [armv7]
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocalNetworkUsageDescription: "需要访问局域网以扫描设备和进行网络诊断"
+        NSBonjourServices:
+          - _services._dns-sd._udp
+          - _http._tcp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brylee.inettools
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: NO
